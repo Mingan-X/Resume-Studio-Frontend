@@ -68,6 +68,9 @@ export function useSuggestJobMutation() {
       apiRequest(`${versionPath(job)}/suggestions`, zSuggestJobRequirementsResponse, {
         method: 'POST',
         body: {},
+        // Local model execution allows 120 seconds including repair and retries.
+        timeoutMs: 125000,
+        retries: 0,
       }),
   });
 }

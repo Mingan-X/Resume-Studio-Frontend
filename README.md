@@ -12,7 +12,7 @@ Resume-Studio/
 
 ## 当前状态
 
-**F1.1–F3.2可执行开发已实现，等待统一验收。** 简历、岗位、分析创建、任务SSE和HTTPS会话/CSRF已完成本地非模型真实联调；报告展示/重算/历史通过MSW工程验证。真实模型报告、目标服务器部署及读屏人工核查仍未完成，已知契约缺字段见[进度](docs/progress.md)、[质量核对](docs/quality-review.md)与[路线图](docs/development-roadmap.md)。
+**F1.1–F3.2可执行开发已实现，等待统一验收。** 2026-12-04 已在本机HTTP会话模式完成真实浏览器登录、三页合成PDF上传、PackyAPI岗位建议、确认发布、百炼索引、真实分析、报告证据、调权重算、刷新与历史、退出登录。质量评测、目标服务器部署和读屏人工核查仍待验收，已知契约缺字段见[进度](docs/progress.md)、[质量核对](docs/quality-review.md)与[路线图](docs/development-roadmap.md)。
 
 前端消费健康、会话、简历、岗位、分析、报告及SSE契约；来源见[快照记录](contracts/SOURCE.md)。不包含后端数据生命周期删除UI（不在本轮前端路线图范围）。
 

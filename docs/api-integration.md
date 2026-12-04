@@ -1,5 +1,7 @@
 # API对接
 
+本机完整登录验收使用后端显式 AUTH_LOCAL_HTTP_ENABLED 模式，只允许 development 与回环地址。前端经 http://127.0.0.1:4173 同源代理访问 API，Cookie 仍 HttpOnly，写请求继续带 CSRF。生产部署沿用 HTTPS。岗位建议响应兼容 jd-extract-v1/v2，该请求等待125秒以容纳本机模型120秒总期限，并关闭自动重发。
+
 接口约定的唯一来源是后端的[接口契约规范](https://github.com/Mingan-X/Resume-Studio-Backend/blob/master/docs/api-contract.md)，已实现接口见后端[HTTP API](https://github.com/Mingan-X/Resume-Studio-Backend/blob/master/docs/api.md)。本文说明前端如何落实这些约定；两者冲突时以后端文档为准，并在前端提交问题记录。
 
 ## 1. 当前可对接的接口
