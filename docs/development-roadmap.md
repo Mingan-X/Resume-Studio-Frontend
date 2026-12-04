@@ -178,6 +178,8 @@ F1.1与F1.2不依赖后端业务接口，可以立即开始。F2.x可以在后�
 
 ## 7. 待决策事项
 
+2026-12-04 按 F3.2-T2 继续真实模型页面验收。F2.2-T4 先同步后端 S2.2-T7/T8 的 jd-extract-v1/v2 响应枚举，再启用后端 jd-extract-v2 提示词。后端 S3.2 本机 HTTP 登录模式用于此次页面验证，生产 HTTPS 规则保留。
+
 后端决策（D编号）见[后端开发计划 §6](https://github.com/Mingan-X/Resume-Studio-Backend/blob/master/docs/development-roadmap.md#6-待决策事项)。前端自有决策：
 
 | 编号 | 决策 | 当前候选 | 确认条件 | 阻塞阶段 |

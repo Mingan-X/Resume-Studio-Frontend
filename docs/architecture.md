@@ -1,6 +1,6 @@
 # 前端架构
 
-状态：F1.1–F3.2的工程、简历、岗位、分析创建、报告/重算/历史、SSE、会话与质量配置已实现；真实模型报告链路及目标部署仍待统一验收。以[进度](progress.md)中实际证据/缺口为准。技术选型见[ADR-0001](decisions/0001-frontend-stack.md)，接口对接见[API对接](api-integration.md)。
+状态：F1.1–F3.2的工程、简历、岗位、分析创建、报告/重算/历史、SSE、会话与质量配置已实现；真实模型报告链路已通过本机合成PDF浏览器验收，人工质量与目标部署仍待确认。以[进度](progress.md)中实际证据/缺口为准。技术选型见[ADR-0001](decisions/0001-frontend-stack.md)，接口对接见[API对接](api-integration.md)。
 
 ## 1. 职责边界
 
