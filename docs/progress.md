@@ -1,5 +1,12 @@
 # 开发进度
 
+## 2026-12-05 F3.2-T2/T8 后端analysis-v4修复页面复验
+
+- 前端安全修复ffd281a已合并本地develop后，从feature/f3.2-repair-verification-20261205同步验收结论；本分支只改文档。此前119项单元组件契约、35项UI、构建/预算/产物检查和audit0结果保持，未无理由重复相同源码回归。
+- 后端新配置analysis-v4通过原文直接证据、删除证据、明确否定/未提及3组真实模型检查；本机正常页面复用原简历与acceptance-20261205-v1新建任务8eb865eb-213b-491f-be17-a6a733c0bdee，SUCCEEDED、4/4 DONE。CI现为met，页面可展开PDF第3页0–15；PostgreSQL只有技术知识自述，仍为partial并进入待核实，未通过改前端分数或资格来凑推荐。
+- 原报告41fcfa40-3daf-4b51-9394-c43085e7fd96，技术深度权重1→2生成a3ea0154-bdbc-4413-b9d9-fb73b9ba0ebf。后端核对原报告hash与模型预算不变；页面刷新、历史和退出通过，旧缺陷报告保留。截图/摘要在后端忽略目录data/repair-20261205。
+- 本机浏览器初次加载等待超时、一次旧点击目标错误均先核对页面状态，没有重复创建任务。268处两仓库本地文档链接/章节、修改文档格式与git diff --check通过。临时应用与容器已收束，未运行目标服务器、人工读屏/标注、费用和规模验收；F1.1–F3.2继续待验收，未推送/发布/操作main。
+
 ## 2026-12-05 F3.2 工具链安全修复回归通过
 
 - 按维护者授权定向升级cross-spawn 7.1.1、js-yaml 4.3.2、minimatch 11.0.10、js-beautify→glob 14.0.6与editorconfig→minimatch 11.0.10，glob带入path-scurry 3.0.3；直接依赖版本未变。官方registry、引擎/peer、许可与精确发布包文档核对见[依赖安全说明](dependency-security.md)。
