@@ -11,9 +11,15 @@ for (const name of ['valid.pdf', 'valid.docx']) {
     await expect(page.getByText('上传与文本解析成功。')).toBeVisible({ timeout: 20000 });
     await page.getByRole('link', { name: '查看解析文本' }).click();
     await expect(page.getByRole('heading', { name: '简历解析文本' })).toBeVisible();
+    await expect(page.locator('.metadata')).toContainText(name);
+    await expect(page.locator('.metadata')).toContainText('已解析');
     await expect(page.locator('article').first()).toContainText('合成简历');
     await page.reload();
     await expect(page.locator('article').first()).toContainText('合成简历');
+    await page.goto('/resumes');
+    const row = page.getByRole('row').filter({ hasText: name });
+    await expect(row).toHaveCount(1);
+    await expect(row).toContainText('已解析');
   });
 }
 for (const [name, reason] of [

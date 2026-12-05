@@ -5,7 +5,7 @@ import { localTime } from '@/shared/lib/localTime';
 import RequestState from '@/shared/ui/RequestState.vue';
 
 import { useResumeVersion } from '../api/useResumeVersion';
-import { locationLabel, warningLabels } from '../model/labels';
+import { locationLabel, parseStatusLabels, warningLabels } from '../model/labels';
 
 const props = withDefaults(
   defineProps<{ resumeId: string; versionId: string; blockId?: string }>(),
@@ -34,6 +34,14 @@ watch([query.data, () => props.blockId], async () => {
   >
     <template v-if="query.data.value">
       <dl class="metadata">
+        <div>
+          <dt>文件名称</dt>
+          <dd>{{ query.data.value.displayName ?? '历史文件（未记录名称）' }}</dd>
+        </div>
+        <div>
+          <dt>解析状态</dt>
+          <dd>{{ parseStatusLabels[query.data.value.parseStatus] }}</dd>
+        </div>
         <div>
           <dt>简历编号</dt>
           <dd>{{ query.data.value.resumeId }}</dd>

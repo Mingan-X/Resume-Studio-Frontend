@@ -3,7 +3,7 @@ import { setupWorker } from 'msw/browser';
 import { z } from 'zod';
 
 import { authFlowHandlers } from './authFlow';
-import { resumeFixture } from './fixtures/resumes';
+import { resumeFixture, resumeListFixture } from './fixtures/resumes';
 import { queuedTask, retryTask } from './fixtures/tasks';
 import { handlers } from './handlers';
 import { jobFlowHandlers } from './jobFlow';
@@ -31,16 +31,7 @@ export async function startMocks() {
     worker.use(
       http.get('*/api/v1/resumes', () =>
         HttpResponse.json({
-          items: uploaded
-            ? [
-                {
-                  id: resumeFixture.resumeId,
-                  latestVersionId: resumeFixture.resumeVersionId,
-                  version: 1,
-                  createdAt: resumeFixture.createdAt,
-                },
-              ]
-            : [],
+          items: uploaded ? resumeListFixture.items : [],
           nextCursor: null,
         }),
       ),

@@ -13,6 +13,8 @@ test('MSW上传后刷新列表并进入版本详情', async ({ page }) => {
   await page.getByRole('button', { name: '上传简历', exact: true }).click();
   await expect(page.getByText('上传与文本解析成功。')).toBeVisible();
   await expect(page.locator('tbody tr')).toHaveCount(1);
+  await expect(page.locator('tbody tr')).toContainText('合成简历.pdf');
+  await expect(page.locator('tbody tr')).toContainText('已解析');
   await page.getByRole('link', { name: '查看解析文本' }).click();
   await expect(page.getByRole('heading', { name: '简历解析文本' })).toBeVisible();
 });

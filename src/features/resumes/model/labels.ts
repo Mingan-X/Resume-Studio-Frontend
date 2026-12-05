@@ -1,4 +1,9 @@
-import type { ResumeVersion } from './contracts';
+import type { ResumeList, ResumeVersion } from './contracts';
+
+export const parseStatusLabels: Record<ResumeList['items'][number]['parseStatus'], string> = {
+  PARSED: '已解析',
+  UNKNOWN: '状态待核实',
+};
 
 export const warningLabels: Record<ResumeVersion['extractedDocument']['warnings'][number], string> =
   {

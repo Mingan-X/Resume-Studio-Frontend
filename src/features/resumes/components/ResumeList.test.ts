@@ -16,6 +16,32 @@ function render() {
   });
 }
 describe('简历列表', () => {
+  it('显示后端名称和状态，缺失名称与未核实状态不被补造', async () => {
+    server.use(
+      http.get('*/api/v1/resumes', () =>
+        HttpResponse.json({
+          items: [
+            { ...resumeListFixture.items[0], displayName: '<img src=x onerror=danger()>.pdf' },
+            {
+              ...resumeListFixture.items[0],
+              id: '20000000-0000-4000-8000-000000000001',
+              displayName: null,
+              parseStatus: 'UNKNOWN',
+            },
+          ],
+          nextCursor: null,
+        }),
+      ),
+    );
+    const wrapper = render();
+    await expect.poll(() => wrapper.findAll('tbody tr').length).toBe(2);
+    expect(wrapper.text()).toContain('<img src=x onerror=danger()>.pdf');
+    expect(wrapper.find('img').exists()).toBe(false);
+    expect(wrapper.text()).toContain('历史文件（未记录名称）');
+    expect(wrapper.text()).toContain('状态待核实');
+    expect(wrapper.text()).toContain('已解析');
+    wrapper.unmount();
+  });
   it('骨架加载后按不透明游标追加，不重复不遗漏', async () => {
     const cursors: (string | null)[] = [];
     server.use(

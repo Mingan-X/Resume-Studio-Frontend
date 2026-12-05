@@ -23,6 +23,8 @@ describe('解析详情', () => {
       'block-' + resumeFixture.extractedDocument.blocks[0]?.id,
     );
     expect(wrapper.text()).toContain('阅读顺序可能不准确');
+    expect(wrapper.text()).toContain('合成简历.pdf');
+    expect(wrapper.text()).toContain('已解析');
     expect(wrapper.text()).not.toContain('教育经历');
     wrapper.unmount();
   });
