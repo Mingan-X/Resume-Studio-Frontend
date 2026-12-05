@@ -1,5 +1,7 @@
 # 2026-12-05 工具链依赖安全修复
 
+本机收尾再次执行`pnpm licenses list --json`，盘点354个包名，未出现UNKNOWN/UNLICENSED条目；按锁文件hash保存去除本机路径的[名称、版本与许可证清单](research/licenses-2026-12-05.json)。MPL-2.0条目为axe工具与lightningcss（含本机平台包），Python-2.0为argparse；保留它们的来源和许可证材料，不把盘点结果描述为发布法律审查结论。当前最终页面回归见progress（121项单元/组件/契约、35项UI），无需因文档盘点再次安装无变化的依赖。
+
 维护者授权修复本机验收发现的依赖告警。以下精确覆盖位于pnpm-workspace.yaml，解析结果由pnpm-lock.yaml固定；直接框架、Vue测试工具和OpenAPI生成器版本保持不变。
 
 | 路径 | 原版本 | 修复版本 | 范围 |
