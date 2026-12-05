@@ -1,5 +1,16 @@
 # 开发进度
 
+## 2026-12-05 F3.2 工具链安全修复回归通过
+
+- 按维护者授权定向升级cross-spawn 7.1.1、js-yaml 4.3.2、minimatch 11.0.10、js-beautify→glob 14.0.6与editorconfig→minimatch 11.0.10，glob带入path-scurry 3.0.3；直接依赖版本未变。官方registry、引擎/peer、许可与精确发布包文档核对见[依赖安全说明](dependency-security.md)。
+- pnpm生成锁文件，冻结安装69.270秒通过，strict engine/peer保持；audit全部等级0。glob列表/ignore、特殊字符目录、EditorConfig同步/异步、HTML及CLI格式化专项通过；辅助脚本初次inline span换行预期修正记录保留，未改变产品测试。
+- typecheck、Lint/格式、119/119单元组件契约、构建/首屏104822字节gzip、32文件产物审计、35/35 UI回归通过。页面组1 worker，102.665秒；命令与后端检查串行。后端安全修复同轮150/150基础、154/154集成通过，匹配质量另由S2.4修复。
+- F3.2恢复待验收，解除本轮npm依赖告警；人工读屏/质量、目标服务器及镜像OS审计保留。工具链版本变化不影响HTTP契约，未重新执行与本次修改无关的备份和nginx回滚；未运行远端CI、未推送/发布/操作main。
+
+## 2026-12-05 F3.2 验收安全告警修复启动
+
+维护者明确授权修复前后端依赖漏洞。在feature/f3.2-security-fix-20261205按F3.2工具链回归与后端S3.3-T6共同处置；定向覆盖cross-spawn、js-yaml、minimatch及js-beautify→glob、editorconfig→minimatch两条边。跨主版本仅限这两条开发工具路径，须完成调用兼容性和前端完整回归后才解除对应告警。官方元数据与发布包README已核对，尚未把升级候选记成通过。
+
 ## 2026-12-05 F3.2-T2–T6/T8 本机统一验收：工程检查通过，整体待验收
 
 - 维护者要求开始验收，并明确目标服务器稍后提供；基线d5fbaea，在feature/f3.2-acceptance-20261205记录，只改文档，产品代码、契约与锁文件未变。完整检查矩阵见[本机验收记录](acceptance-2026-12-05.md)。
