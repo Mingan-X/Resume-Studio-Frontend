@@ -10,13 +10,13 @@ F3.1已接入auth/session/login/logout、守卫与CSRF。先GET匿名session，�
 
 F2.5已接入POST reports/:id/recompute、GET reports及revisions和任务SSE。重算从results.weightsSnapshot复制表单，输入变化换键、同输入重试复用键，后端返回新ID才跳转；原缓存不覆盖。历史按后端游标排序，sourceReportId明确链接。SSE事件名task，Last-Event-ID由同一原生连接恢复携带；前端去重不补序号、不把事件计数算成百分比。
 
-F2.4消费GET reports/:reportId不可变快照，按top10/pending/ineligible返回顺序显示，不用召回rank生成最终名次；number分数原样呈现，不取整补零。结构化简历/画像/逐项执行与证据来自content。用户请求原简历详情时，通过analyses/options分页查询实际版本映射再跳双ID详情；找不到保留报告内文本核对。预算/失败/未执行不转成unknown。真实模型报告内容仍延后。
+F2.4消费GET reports/:reportId不可变快照，按top10/pending/ineligible返回顺序显示，不用召回rank生成最终名次；number分数原样呈现，不取整补零。结构化简历/画像/逐项执行与证据来自content。用户请求原简历详情时，通过analyses/options分页查询实际版本映射再跳双ID详情；找不到保留报告内文本核对。预算/失败/未执行不转成unknown。真实模型报告已有本机合成样本页面验证，质量指标仍待人工评测。
 
-F2.3已接入GET analyses/options和POST analyses。简历选项由后端过滤为解析成功，corpus版本名/岗位数量/规则配置原样展示；两类游标分别分页，输入变更换幂等键。创建只消费taskId跳站内任务路由，不直接导航未经校验的URL。配置为null时提示不可创建。真实模型终态联调延后。
+F2.3已接入GET analyses/options和POST analyses。简历选项由后端过滤为解析成功，corpus版本名/岗位数量/规则配置原样展示；两类游标分别分页，输入变更换幂等键。创建只消费taskId跳站内任务路由，不直接导航未经校验的URL。配置为null时提示不可创建。真实模型终态与报告链路已在2026-12-04用合成样本完成本机页面联调。
 
 F2.2已接入岗位列表、详情/版本、创建、按kind编辑、建议、确认和发布。字段均来自快照生成，索引新增状态宽容显示但未知状态禁止编辑；缺模型仍显示后端message并按MODEL_UNAVAILABLE提示手工录入。JD引用使用用户实际选中文字的UTF-16区间，不猜测或解析message；权重不归一化。发布先confirm后带Idempotency-Key publish，同一版本重试复用键，编辑已发布版以返回的新草稿为准。
 
-当前已对接health、任务查询/取消、简历上传/游标列表/双ID版本详情，全部消费生成契约；契约快照已同步后端S3.3，但只有已实现页面使用对应接口。真实冒烟在本地开发身份完成，不代表生产认证或真实模型分析完成。来源SHA见[SOURCE](../contracts/SOURCE.md)。
+当前已对接health、任务查询/取消、简历上传/游标列表/双ID版本详情，全部消费生成契约；契约快照包含后端S3.3和jd-extract-v1/v2兼容变更。真实冒烟同时覆盖隔离开发身份和本机会话认证；独立真实模型流程已使用合成样本验证，目标部署与模型质量仍待验收。来源SHA见[SOURCE](../contracts/SOURCE.md)。
 
 ## 2. 契约同步
 
@@ -31,7 +31,7 @@ F1.3已删除health临时手写定义。不得为尚未在后端合并的接口�
 
 ## 3. HTTP客户端
 
-F1.2已实现本节客户端核心、XHR上传与EventSource基础封装。health已使用共享客户端；业务上传和SSE尚未接入。`tests/mocks/transportPlugin.ts`只在Vite的e2e模式提供本地传输测试，不属于后端契约；不会进入生产构建。
+F1.2已实现本节客户端核心、XHR上传与EventSource基础封装，后续简历上传和任务SSE已接入。`tests/mocks/transportPlugin.ts`只在Vite的e2e模式提供本地传输测试，不属于后端契约；不会进入生产构建。
 
 `shared/api/client.ts` 是唯一调用 `fetch` 的位置，负责：
 

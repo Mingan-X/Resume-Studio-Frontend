@@ -1,6 +1,6 @@
 # 测试与验证
 
-状态：F1.1–F3.2已有单元/组件/契约、MSW流程、非模型真实HTTP/HTTPS、SSE、可访问性和本机nginx验证；实际逐轮结果及失败见[进度](progress.md)。真实模型完整链路/目标环境/真实读屏听读仍需统一验收。
+状态：F1.1–F3.2已有单元/组件/契约、MSW流程、真实HTTP/HTTPS、SSE、可访问性和本机nginx验证；2026-12-04已用三页合成PDF完成真实模型完整页面流程。实际逐轮结果及失败见[进度](progress.md)，人工质量、目标环境和真实读屏听读仍待验收。
 
 首次在本机执行 `pnpm exec playwright install chromium` 下载浏览器；Linux CI使用 `pnpm exec playwright install --with-deps chromium`。浏览器保存在用户缓存中，不提交到仓库。`test:e2e`运行离线界面组，`test:smoke`运行真实后端组（后端不运行时失败）；两组均使用独立Vite端口4173，不复用不明来源服务器。失败保留trace与HTML报告，使用合成数据。
 
@@ -48,9 +48,9 @@ E2E与生成/源码修改串行执行：Vite热更新会重载页面，影响停
 
 ## 3. 必须覆盖的行为
 
-F2.5的SSE验证：events单元覆盖命名事件/重连/期限/回退；任务组件验证重复seq不重复查询、终态关闭；e2e/sse用实际EventSource与本地服务器验证Last-Event-ID补读及回退；真实task组查询持久事件、最后seq重连204。重算→revision→历史使用MSW，真实模型报告链路留统一验收。test:smoke:tasks只运行health/tasks组，不意外启动其他夹具依赖的real用例。
+F2.5的SSE验证：events单元覆盖命名事件/重连/期限/回退；任务组件验证重复seq不重复查询、终态关闭；e2e/sse用实际EventSource与本地服务器验证Last-Event-ID补读及回退；真实task组查询持久事件、最后seq重连204。重算→revision→历史的自动化页面回归使用MSW，真实模型报告链路另有2026-12-04本机浏览器记录。test:smoke:tasks只运行health/tasks组，不意外启动其他夹具依赖的real用例。
 
-报告规则证据：contracts/reports校验合成快照；ReportSummary覆盖PARTIAL/revision来源；StructuredResume/EvidenceList覆盖缺失/文本/来源映射；radar/Profile覆盖unknown不绘零与等价表格；Recommendations/EligibilityGroups覆盖原值/顺序/资格/未执行；e2e/reports覆盖刷新、重开、HTML、跨页锚点及展示规则。真实模型报告按延后表，非模型真实组只核对404等接口边界，不能代替真实报告验证。
+报告规则证据：contracts/reports校验合成快照；ReportSummary覆盖PARTIAL/revision来源；StructuredResume/EvidenceList覆盖缺失/文本/来源映射；radar/Profile覆盖unknown不绘零与等价表格；Recommendations/EligibilityGroups覆盖原值/顺序/资格/未执行；e2e/reports覆盖刷新、重开、HTML、跨页锚点及展示规则。非模型真实组只核对404等接口边界，真实模型报告的独立浏览器验证见进度，不能据此宣称人工质量评测已完成。
 
 每个功能任务的验收条件至少对应一个测试。下列行为无论在哪个任务中实现都必须有测试：
 
