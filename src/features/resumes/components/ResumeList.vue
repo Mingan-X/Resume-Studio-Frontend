@@ -7,6 +7,7 @@ import ErrorNotice from '@/shared/ui/ErrorNotice.vue';
 import RequestState from '@/shared/ui/RequestState.vue';
 
 import { useResumes } from '../api/useResumes';
+import { parseStatusLabels } from '../model/labels';
 import ResumeUpload from './ResumeUpload.vue';
 
 const query = useResumes();
@@ -19,9 +20,6 @@ const items = computed(() => query.data.value?.pages.flatMap((page) => page.item
   <ResumeUpload />
   <section aria-labelledby="resumes-title" class="list">
     <h2 id="resumes-title">已上传简历</h2>
-    <p class="note">
-      当前仅提供简历编号、版本和上传时间。文件名与解析状态暂未提供；新上传会在文本解析成功后保存。
-    </p>
     <RequestState
       :pending="query.isPending.value"
       :error="!items.length ? query.error.value : null"
@@ -36,7 +34,8 @@ const items = computed(() => query.data.value?.pages.flatMap((page) => page.item
           </caption>
           <thead>
             <tr>
-              <th scope="col">简历编号</th>
+              <th scope="col">文件名称 / 简历编号</th>
+              <th scope="col">解析状态</th>
               <th scope="col">上传时间</th>
               <th scope="col">版本</th>
               <th scope="col">操作</th>
@@ -44,7 +43,11 @@ const items = computed(() => query.data.value?.pages.flatMap((page) => page.item
           </thead>
           <tbody>
             <tr v-for="item in items" :key="item.id">
-              <td>{{ item.id }}</td>
+              <td>
+                <span>{{ item.displayName ?? '历史文件（未记录名称）' }}</span>
+                <small class="identifier">{{ item.id }}</small>
+              </td>
+              <td>{{ parseStatusLabels[item.parseStatus] }}</td>
               <td>
                 <time :datetime="item.createdAt" :title="item.createdAt">{{
                   localTime(item.createdAt)
@@ -83,7 +86,9 @@ const items = computed(() => query.data.value?.pages.flatMap((page) => page.item
 .list {
   margin-top: var(--space-8);
 }
-.note {
+.identifier {
+  display: block;
+  margin-top: var(--space-2);
   color: var(--text-muted);
 }
 .table-scroll {
