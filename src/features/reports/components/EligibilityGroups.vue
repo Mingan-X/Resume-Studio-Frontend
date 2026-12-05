@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { ReportContent, ScoreResult } from '../model/contracts';
+import type { ReportContent, ReportPresentation, ScoreResult } from '../model/contracts';
 import RequirementJudgments from './RequirementJudgments.vue';
-defineProps<{ content: ReportContent }>();
+defineProps<{ content: ReportContent; presentation: ReportPresentation }>();
 const reasonLabels: Record<ScoreResult['eligibilityReasons'][number], string> = {
   NO_EFFECTIVE_REQUIREMENTS: '没有有效要求',
   HARD_UNMET: '有硬条件明确不满足',
@@ -45,7 +45,7 @@ const reasonLabels: Record<ScoreResult['eligibilityReasons'][number], string> = 
               </li></template
             >
           </ul>
-          <RequirementJudgments :result="result" :content="content"
+          <RequirementJudgments :result="result" :content="content" :presentation="presentation"
         /></template>
       </article>
     </section>
@@ -78,7 +78,7 @@ const reasonLabels: Record<ScoreResult['eligibilityReasons'][number], string> = 
                 </li></template
               >
             </ul>
-            <RequirementJudgments :result="result" :content="content"
+            <RequirementJudgments :result="result" :content="content" :presentation="presentation"
           /></template>
         </article>
       </details></section

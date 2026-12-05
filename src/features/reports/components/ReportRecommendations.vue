@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import type { ReportContent } from '../model/contracts';
+import type { ReportContent, ReportPresentation } from '../model/contracts';
 import { reportErrorLabel } from '../model/labels';
 import RequirementJudgments from './RequirementJudgments.vue';
-defineProps<{ content: ReportContent }>();
+const props = defineProps<{ content: ReportContent; presentation: ReportPresentation }>();
+const display = (id: string) => props.presentation.results.find((item) => item.jobVersionId === id);
 const shortfallLabels = {
   CANDIDATE_COUNT_BELOW_TEN: '候选岗位不足10个',
   INELIGIBLE_CANDIDATES: '部分岗位不符合硬条件',
@@ -24,14 +25,16 @@ const shortfallLabels = {
       </aside>
       <p v-if="!content.ranking.top10.length">本次没有可推荐的岗位。</p>
       <article v-for="id in content.ranking.top10" :key="id" class="recommendation">
+        <p v-if="display(id)?.recommendationRank != null">
+          推荐名次 {{ display(id)?.recommendationRank }}
+        </p>
         <h3>{{ content.jobs.find((job) => job.id === id)?.title ?? '岗位信息未提供' }}</h3>
         <template
           v-for="result in content.ranking.results.filter((item) => item.jobVersionId === id)"
           :key="result.jobVersionId"
           ><p class="metrics">
-            {{ result.total ?? '—' }}分 · 覆盖率{{ result.coverage ?? '—' }}% · 上界{{
-              result.upperBound ?? '—'
-            }}
+            {{ display(id)?.totalText ?? '—' }}分 · 覆盖率{{ display(id)?.coverageText ?? '—' }}% ·
+            上界{{ display(id)?.upperBoundText ?? '—' }}
           </p>
           <details>
             <summary>分数、覆盖率与上界说明</summary>
@@ -61,7 +64,7 @@ const shortfallLabels = {
               </li></template
             >
           </ul>
-          <RequirementJudgments :result="result" :content="content"
+          <RequirementJudgments :result="result" :content="content" :presentation="presentation"
         /></template>
       </article>
     </template>
