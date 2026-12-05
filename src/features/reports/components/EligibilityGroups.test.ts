@@ -6,7 +6,7 @@ import { reportFixture } from '../../../../tests/mocks/fixtures/reports';
 import EligibilityGroups from './EligibilityGroups.vue';
 it('待核实单列无总分，未完成不冒充unknown，硬条件不符合有具体解释', () => {
   const wrapper = mount(EligibilityGroups, {
-    props: { content: reportFixture.content },
+    props: { content: reportFixture.content, presentation: reportFixture.presentation },
     global: {
       plugins: [[VueQueryPlugin, { queryClient: new QueryClient() }]],
       stubs: { RouterLink: true },

@@ -25,7 +25,7 @@ nginx官方Windows稳定1.30.8实际提供生产dist；安全头、所有已实�
 ## 已知契约与验收缺口
 
 - 2026-12-05已接入后端新增的文件显示名/解析状态；历史null和UNKNOWN明确显示，不推断成功或回填名称。检查结果见progress。
-- 最终报告无rank数字，仅有top10有序ID；保留顺序，不以召回rank冒充最终名次。number分数保留原值，不前端toFixed补尾零。
+- 2026-12-05报告接入后端presentation的最终名次和两位小数文本；保持top10顺序，不以前端编号、召回rank或toFixed替代后端结果。
 - 原简历映射通过analyses/options查询后跳双ID版本详情，找不到则保留报告内原文，未伪造resumeId。
 - 2026-12-04 真实模型分析终态、报告/重算已用三页合成PDF完成本地浏览器联调；目标部署和真实读屏听读仍待验收。
 - `.smoke-runs/auth-Wzin4r`诊断manifest已cleaned，业务数据清理完成；临时TLS目录删除被自动审批拒绝，未绕过，需维护者手工清理。`auth-2XtTJf`、`auth-II7RTp`两轮曾因夹具提前退出遗漏清理，最终已按精确manifest清理账号/owner及业务记录，目录保留；这两轮匿名会话hash未持久记录，不能确认其即时物理清理，按后端匿名过期策略处理。此限制不冒充清理全通过，详见progress更正。

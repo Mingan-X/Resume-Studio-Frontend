@@ -110,6 +110,16 @@ export const reportFixture: GetReportResponse = {
   rootReportId: reportId,
   sourceReportId: null,
   createdAt: '2026-11-28T00:00:00.000Z',
+  presentation: {
+    results: jobs.map((job, index) => ({
+      jobVersionId: job.id,
+      recommendationRank: index === 0 ? 1 : null,
+      totalText: ['63.47', '21.37', '12.59', '7.13'][index] ?? null,
+      coverageText: ['72.11', '0.00', '100.00', '0.00'][index] ?? null,
+      upperBoundText: ['91.23', '100.00', '12.59', '100.00'][index] ?? null,
+      contributions: [{ requirementId: 'requirement-1', contributionText: '47.13' }],
+    })),
+  },
   content: {
     schemaVersion: 1,
     taskId,

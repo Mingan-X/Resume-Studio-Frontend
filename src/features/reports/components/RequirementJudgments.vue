@@ -1,8 +1,16 @@
 <script setup lang="ts">
-import type { ReportContent, ScoreResult } from '../model/contracts';
+import type { ReportContent, ReportPresentation, ScoreResult } from '../model/contracts';
 import { reportErrorLabel } from '../model/labels';
 import EvidenceList from './EvidenceList.vue';
-defineProps<{ result: ScoreResult; content: ReportContent }>();
+const props = defineProps<{
+  result: ScoreResult;
+  content: ReportContent;
+  presentation: ReportPresentation;
+}>();
+const contributionText = (id: string) =>
+  props.presentation.results
+    .find((item) => item.jobVersionId === props.result.jobVersionId)
+    ?.contributions.find((item) => item.requirementId === id)?.contributionText ?? '—';
 const verdictLabels = { met: '满足', partial: '部分满足', unmet: '不满足', unknown: '证据不足' };
 </script>
 <template>
@@ -21,7 +29,8 @@ const verdictLabels = { met: '满足', partial: '部分满足', unmet: '不满�
         v-if="item.execution.status === 'DONE'"
         :class="`verdict-${item.execution.judgment.verdict}`"
       >
-        {{ verdictLabels[item.execution.judgment.verdict] }} · 贡献 {{ item.contribution }}
+        {{ verdictLabels[item.execution.judgment.verdict] }} · 贡献
+        {{ contributionText(item.requirementId) }}
       </p>
       <p v-else class="incomplete">
         未完成（{{
@@ -30,7 +39,7 @@ const verdictLabels = { met: '满足', partial: '部分满足', unmet: '不满�
             : item.execution.status === 'FAILED'
               ? '处理失败'
               : '待执行'
-        }}） · 贡献 {{ item.contribution }}
+        }}） · 贡献 {{ contributionText(item.requirementId) }}
       </p>
       <template v-if="item.execution.status === 'DONE'"
         ><p>{{ item.execution.judgment.reason }}</p>

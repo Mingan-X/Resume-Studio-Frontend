@@ -35,6 +35,7 @@ test('报告展示规则：原始分数、缺证据、PARTIAL、不补推荐、�
   const recommendations = page.getByRole('region', { name: '推荐岗位' }),
     pending = page.getByRole('region', { name: '待核实岗位' });
   await expect(recommendations.locator('.recommendation')).toHaveCount(1);
+  await expect(recommendations).toContainText('推荐名次 1');
   await expect(recommendations).toContainText('63.47分 · 覆盖率72.11% · 上界91.23');
   await expect(recommendations).toContainText('候选岗位不足10个');
   await expect(recommendations).not.toContainText('待核实合成岗位');

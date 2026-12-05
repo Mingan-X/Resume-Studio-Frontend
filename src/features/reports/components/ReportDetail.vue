@@ -19,9 +19,13 @@ const query = useReport(() => props.reportId);
         :content="query.data.value.content"
       /><ReportProfile :content="query.data.value.content" /><ReportRecommendations
         :content="query.data.value.content"
-      /><EligibilityGroups :content="query.data.value.content" /><ReportRecompute
-        :report="query.data.value"
-      /><ReportHistory :report-id="query.data.value.id" /></div
+        :presentation="query.data.value.presentation"
+      /><EligibilityGroups
+        :content="query.data.value.content"
+        :presentation="query.data.value.presentation"
+      /><ReportRecompute :report="query.data.value" /><ReportHistory
+        :report-id="query.data.value.id"
+      /></div
   ></RequestState>
 </template>
 <style scoped>
