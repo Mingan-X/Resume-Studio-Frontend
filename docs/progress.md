@@ -493,3 +493,8 @@
 - 建立前端文档：README、AGENTS、CONTRIBUTING、架构、编码规范、API对接、界面规范、测试、部署、路线图、ADR-0001。
 - 技术栈候选版本于当日查询npm registry的latest、engines与peers，记录在ADR-0001；尚未安装任何依赖。
 - 仓库没有代码和提交；未运行任何构建或测试。
+
+## 2026-12-07 F3.2-T5/T6/T8 适配1Panel入口（进行中）
+
+- 为resume.minganx.top增加behind-panel模板和Compose覆盖：仅监听127.0.0.1:18082，外层1Panel负责TLS，移除proxy的TLS私钥挂载；保留严格CSP、静态缓存、SPA深链、API404、SSE和上传限制。
+- 本机typecheck、lint、单元/组件/契约测试、生产构建通过。目标nginx配置、HTTPS与浏览器验证、目标回滚尚待执行，不标记整体验收完成。
