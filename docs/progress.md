@@ -498,3 +498,9 @@
 
 - 为resume.minganx.top增加behind-panel模板和Compose覆盖：仅监听127.0.0.1:18082，外层1Panel负责TLS，移除proxy的TLS私钥挂载；保留严格CSP、静态缓存、SPA深链、API404、SSE和上传限制。
 - 本机typecheck、lint、单元/组件/契约测试、生产构建通过。目标nginx配置、HTTPS与浏览器验证、目标回滚尚待执行，不标记整体验收完成。
+
+## 2026-12-07 F3.2 目标部署验收完成
+
+- 实际上线前端2e01b7fb6ac42569f1be147f019e897302697c22，域名resume.minganx.top，1Panel TLS+回环18082。远端检查47757757188成功，35项UI通过，32文件生产审计通过。服务器Nginx语法、CSP/HSTS、缓存、SPA深链、API404与ready隐藏通过。
+- 真实浏览器登录、合成简历解析状态、部分报告错误提示和完整报告显示通过，未见控制台错误。真实HTTPS上传/CSRF、SSE14事件、分析33.1秒成功、报告重算幂等通过；六维unknown如实显示证据不足，不代表语义质量已验收。
+- 前端产物A→B→A→原目录切换演练、API/代理重启后报告数量/hash一致。最终截图及结构化证据保存在父目录deployment-notes/evidence-20261207；未合并main，实际运行版本不随本次文档提交改变。

@@ -1,5 +1,7 @@
 # 构建与部署
 
+2026-12-07目标服务器使用[behind-panel.conf.template](../deploy/behind-panel.conf.template)和[compose.behind-panel.yaml](../deploy/compose.behind-panel.yaml)：在原后端release和前端覆盖之后再叠加该文件，proxy仅监听127.0.0.1:18082，TLS和自动续签由外层1Panel负责。内部不挂载TLS私钥，转发协议为https；外层需设置11m上传上限、至少360秒读超时、关闭请求/响应缓冲。运行证据以本次progress为准，以下直接TLS模板继续保留供原部署模式使用。
+
 状态：F3.2已验证本机nginx生产产物、严格CSP、缓存与路由回退；Compose覆盖模板已提供。D10单机Docker Compose与后端release叠加；目标服务器镜像/TLS/部署回滚待统一验收。
 
 ## 1. 环境
