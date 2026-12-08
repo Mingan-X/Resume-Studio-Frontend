@@ -4,7 +4,12 @@ on:
   push:
     branches: [develop, 'feature/**']
   pull_request:
-    branches: [develop]
+    branches: [develop, main]
+  workflow_call:
+    inputs:
+      release-artifact:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -34,3 +39,13 @@ jobs:
       - run: node scripts/auditProduction.mjs
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm run test:e2e
+      - name: Package checked frontend
+        if: inputs.release-artifact
+        run: python3 scripts/publish-release.py bundle --output frontend-dist.tar
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: inputs.release-artifact
+        with:
+          name: frontend-dist-${{ github.sha }}
+          path: frontend-dist.tar
+          retention-days: 3
+          if-no-files-found: error

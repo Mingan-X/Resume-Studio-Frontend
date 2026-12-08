@@ -10,3 +10,6 @@ src/generated/
 *.local
 *.log
 .smoke-runs/
+__pycache__/
+*.pyc
+frontend-dist.tar
