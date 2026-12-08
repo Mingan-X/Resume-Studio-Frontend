@@ -1,0 +1,12 @@
+node_modules
+dist
+coverage
+playwright-report
+test-results
+src/generated
+pnpm-lock.yaml
+contracts/openapi.json
+tests/mocks/public
+.smoke-runs
+docs
+*.md
