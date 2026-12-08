@@ -2,7 +2,7 @@
 
 2026-12-07目标服务器使用[behind-panel.conf.template](../deploy/behind-panel.conf.template)和[compose.behind-panel.yaml](../deploy/compose.behind-panel.yaml)：在原后端release和前端覆盖之后再叠加该文件，proxy仅监听127.0.0.1:18082，TLS和自动续签由外层1Panel负责。内部不挂载TLS私钥，转发协议为https；外层需设置11m上传上限、至少360秒读超时、关闭请求/响应缓冲。运行证据以本次progress为准，以下直接TLS模板继续保留供原部署模式使用。
 
-状态（2026-12-08）：F3.2已完成目标公网部署，线上前端`2e01b7f`配合后端`d787940`。12月7日目标Nginx语法、受信TLS/HSTS、严格CSP、缓存、SPA深链、API404、ready隐藏及真实浏览器登录/报告通过；完成前端A→B→A→原产物切换及API/代理重启后的报告持久化核验。D10使用单机Docker Compose叠加behind-panel覆盖；人工质量、真实读屏、长期/多用户负载及后端跨版本回滚尚未验收。文档及分支集成不改变运行产物，证据见[进度](progress.md)。
+状态（2026-12-08）：F3.2已完成目标公网部署，12月7日验收前端`2e01b7f`配合后端`d787940`；后续运行身份以release.json和Actions发布记录为准。12月7日目标Nginx语法、受信TLS/HSTS、严格CSP、缓存、SPA深链、API404、ready隐藏及真实浏览器登录/报告通过；完成前端A→B→A→原产物切换及API/代理重启后的报告持久化核验。D10使用单机Docker Compose叠加behind-panel覆盖；人工质量、真实读屏、长期/多用户负载及后端跨版本回滚尚未验收。业务验收证据见[进度](progress.md)，后续CI/CD见第7节。
 
 ## 1. 环境
 
@@ -74,3 +74,13 @@ location / { root /srv/resume-studio/dist; try_files $uri /index.html; add_heade
 
 - 每次发布保留上一版本的 `dist/`，回滚即切换到上一版本目录。
 - 前端发布依赖的后端接口必须先上线；破坏性接口变更按后端[契约变更流程](https://github.com/Mingan-X/Resume-Studio-Backend/blob/master/docs/api-contract.md#11-契约变更流程)安排顺序。
+
+## 7. 稳定分支CI/CD
+
+F3.2-T9（2026-12-08授权）：main推送或在main手动运行Frontend release，复用Frontend checks的冻结安装、类型、Lint、单元/组件/契约、生产构建、体积预算、产物审计及UI E2E。通过后打包本次已检查dist，使用固定提交的官方upload-artifact v7.0.2保存；production部署job以download-artifact v8.0.2取得同一工作流产物，不重新构建。
+
+production环境仅允许main。环境密钥为DEPLOY_SSH_KEY及DEPLOY_SSH_KNOWN_HOSTS；非敏感仓库变量为DEPLOY_SSH_HOST与DEPLOY_SSH_USER。专用SSH key只能调用服务器frontend发布入口，不能取得交互shell/转发；不复用管理员私钥。客户端严格校验服务器host key，打包和部署由[scripts/publish-release.py](../scripts/publish-release.py)执行。
+
+服务器只拉固定前端仓库的当前main源码，核对完整SHA；拒绝旧流水线、hash不符、路径穿越/链接/特殊文件与超限产物。前后端共用发布锁，锁内读取当前组合，仅替换前端；不可变源码和dist按完整SHA保存。核对内部API ready、内层及公网首页hash、公开API健康，失败恢复原版本，不回退数据库。后端机制见[CI/CD](https://github.com/Mingan-X/Resume-Studio-Backend/blob/master/docs/ci-cd.md)。
+
+压测、人工质量/读屏、真实费用及其余已登记延期验收项继续保留。新工作流及自动部署的实际结果见[进度](progress.md)，不能以配置存在代替发布成功。
