@@ -1,6 +1,8 @@
 # 构建与部署
 
-状态：F3.2已验证本机nginx生产产物、严格CSP、缓存与路由回退；Compose覆盖模板已提供。D10单机Docker Compose与后端release叠加；目标服务器镜像/TLS/部署回滚待统一验收。
+2026-12-07目标服务器使用[behind-panel.conf.template](../deploy/behind-panel.conf.template)和[compose.behind-panel.yaml](../deploy/compose.behind-panel.yaml)：在原后端release和前端覆盖之后再叠加该文件，proxy仅监听127.0.0.1:18082，TLS和自动续签由外层1Panel负责。内部不挂载TLS私钥，转发协议为https；外层需设置11m上传上限、至少360秒读超时、关闭请求/响应缓冲。运行证据以本次progress为准，以下直接TLS模板继续保留供原部署模式使用。
+
+状态（2026-12-08）：F3.2已完成目标公网部署，线上前端`2e01b7f`配合后端`d787940`。12月7日目标Nginx语法、受信TLS/HSTS、严格CSP、缓存、SPA深链、API404、ready隐藏及真实浏览器登录/报告通过；完成前端A→B→A→原产物切换及API/代理重启后的报告持久化核验。D10使用单机Docker Compose叠加behind-panel覆盖；人工质量、真实读屏、长期/多用户负载及后端跨版本回滚尚未验收。文档及分支集成不改变运行产物，证据见[进度](progress.md)。
 
 ## 1. 环境
 
@@ -68,7 +70,7 @@ location / { root /srv/resume-studio/dist; try_files $uri /index.html; add_heade
 4. 用`docker compose --env-file <私有release.env> -f <后端>/infra/release/compose.yaml -f <前端>/deploy/compose.frontend.yaml config --quiet`验证。再只重建本项目proxy服务，禁止down/remove-orphans或停止基础设施。模板envsubst仅替换PUBLIC_HOST，不替换nginx变量。
 5. 检查HTTPS登录/CSRF、/health、静态缓存、深链、/api未知404、SSE与当前版本资源；失败时把FRONTEND_DIST切回已验证上一目录并只重建proxy，保留后端数据/迁移/凭证。不要通过清空浏览器业务数据、重置数据库或删除卷回滚。
 
-本机`pnpm run test:deployment`用官方nginx1.30.8便携版本与当前dist，NGINX_EXE可显式指向本机已核验二进制，默认本次忽略目录路径；启动本轮API3000和nginx8088/8089，执行后关闭。`pnpm run test:rollback`只在.smoke-runs复制两份生产产物并用独立8090验证A→B→A，不改dist或原服务。Windows本机演练不替代Linux/Compose目标环境验证；目标TLS/HSTS/镜像digest/发布回滚延后。
+本机`pnpm run test:deployment`用官方nginx1.30.8便携版本与当前dist，NGINX_EXE可显式指向本机已核验二进制，默认本次忽略目录路径；启动本轮API3000和nginx8088/8089，执行后关闭。`pnpm run test:rollback`只在.smoke-runs复制两份生产产物并用独立8090验证A→B→A，不改dist或原服务。Windows本机演练与目标环境验证分别记录；12月7日已另行完成目标TLS/HSTS、固定镜像及前端产物回退，未据此验收后端跨版本回滚。
 
 - 每次发布保留上一版本的 `dist/`，回滚即切换到上一版本目录。
 - 前端发布依赖的后端接口必须先上线；破坏性接口变更按后端[契约变更流程](https://github.com/Mingan-X/Resume-Studio-Backend/blob/master/docs/api-contract.md#11-契约变更流程)安排顺序。

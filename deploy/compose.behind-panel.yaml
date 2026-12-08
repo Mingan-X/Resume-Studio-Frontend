@@ -1,0 +1,11 @@
+# Apply after backend release Compose and compose.frontend.yaml. TLS belongs to 1Panel.
+name: resume-studio
+services:
+  proxy:
+    secrets: !reset []
+    volumes:
+      - type: bind
+        source: ${FRONTEND_CONFIG_DIR}/behind-panel.conf.template
+        target: /etc/nginx/templates/default.conf.template
+        read_only: true
+        bind: { create_host_path: false }

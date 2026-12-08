@@ -2,7 +2,7 @@
 
 Resume Studio 的 Web 前端。求职者在这里上传简历、管理岗位、发起分析、查看任务进度，并阅读带证据的六维画像与岗位推荐报告。
 
-后端位于独立仓库 Resume-Studio-Backend（远程 [Mingan-X/Resume-Studio](https://github.com/Mingan-X/Resume-Studio-Backend)），负责全部业务计算，并且是接口契约的唯一来源。本地建议把两个仓库放在同一父目录下：
+后端位于独立仓库 Resume-Studio-Backend（远程 [Mingan-X/Resume-Studio-Backend](https://github.com/Mingan-X/Resume-Studio-Backend)），负责全部业务计算，并且是接口契约的唯一来源。本地建议把两个仓库放在同一父目录下：
 
 ```text
 Resume-Studio/
@@ -12,11 +12,13 @@ Resume-Studio/
 
 ## 当前状态
 
-2026-12-05已直接补齐简历文件名称/解析状态、报告推荐名次与后端小数文本，最终121项单元/组件/契约、35项UI及本机生产产物检查通过；具体变更、真实页面证据和剩余项见[本机收尾清单](docs/local-completion-2026-12-05.md)。
+**截至2026-12-08，F1.1–F3.2可执行开发已实现，2026-12-07完成公网部署和约定工程验收，人工质量、读屏与最终统一验收仍待完成。** 入口为 https://resume.minganx.top 。部署变更按阶段流程集成到 `develop`，`main` 仍待维护者统一验收后合并。
 
-**F1.1–F3.2可执行开发已实现，等待统一验收。** 2026-12-04 已在本机HTTP会话模式完成真实浏览器登录、三页合成PDF上传、PackyAPI岗位建议、确认发布、百炼索引、真实分析、报告证据、调权重算、刷新与历史、退出登录。质量评测、目标服务器部署和读屏人工核查仍待验收，本轮展示字段补齐与其余边界见[进度](docs/progress.md)、[质量核对](docs/quality-review.md)与[路线图](docs/development-roadmap.md)。
+线上前端为 `2e01b7f`，后端为 `d787940`；文档提交及分支集成不改变运行版本。1Panel管理TLS，内部Nginx仅绑定回环18082。目标登录/CSRF、DOCX上传、SSE、报告证据与重算、SPA深链、安全响应头、静态缓存及前端回退通过；合成简历的6岗位/36要求分析33.1秒成功。完整记录见[进度](docs/progress.md)及[构建与部署](docs/deployment.md)。
 
-2026-12-05本机验收发现的依赖安全告警已定向修复，后端analysis-v4的证据误判修复已完成页面复验。人工质量与目标环境仍待验收，详见[进度](docs/progress.md)、[依赖安全说明](docs/dependency-security.md)及保留的[首次验收记录](docs/acceptance-2026-12-05.md)。
+成功报告的六维均为unknown，界面如实显示“证据不足”；Rubric人工审核、模型/推荐质量、真实读屏、多用户/长期负载与费用仍待验收。当前生产按单账号配置，最多40项判断，100岗位全范围可能产生预算截断。阶段状态与剩余项见[路线图](docs/development-roadmap.md)和[质量核对](docs/quality-review.md)。
+
+12月5日本机已补齐简历文件名称/解析状态、报告名次与后端小数文本，121项单元/组件/契约、35项UI及产物检查通过，见[本机收尾清单](docs/local-completion-2026-12-05.md)。当日依赖安全修复及analysis-v4页面复验的历史记录保留；其中的目标部署待办已由12月7日记录更新。
 
 前端消费健康、会话、简历、岗位、分析、报告及SSE契约；来源见[快照记录](contracts/SOURCE.md)。不包含后端数据生命周期删除UI（不在本轮前端路线图范围）。
 
